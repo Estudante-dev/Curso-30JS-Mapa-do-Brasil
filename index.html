@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel IBGE · Mapa do Brasil</title>
+    <meta
+      name="description"
+      content="Dashboard GovTech com mapa interativo do Brasil e dados oficiais do IBGE via BrasilAPI."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/estilos.css" />
+  </head>
+  <body>
+    <div class="aplicativo">
+      <header class="barra-topo">
+        <div class="marca">
+          <span class="marca__traco" aria-hidden="true"></span>
+          <div>
+            <p class="marca__olho">Centro de Operações · Dados IBGE</p>
+            <h1 class="marca__titulo">Painel Territorial do Brasil</h1>
+          </div>
+        </div>
+
+        <label class="campo-busca campo-busca--uf">
+          <span class="somente-leitura-tela">Pesquisar unidade federativa</span>
+          <input
+            id="busca-uf"
+            type="search"
+            placeholder="Buscar UF por nome ou sigla…"
+            autocomplete="off"
+            list="sugestoes-uf"
+          />
+          <datalist id="sugestoes-uf"></datalist>
+        </label>
+      </header>
+
+      <main class="grade">
+        <section class="painel-mapa" aria-label="Mapa interativo do Brasil">
+          <div class="painel-mapa__cabecalho">
+            <h2>Malha Federativa</h2>
+            <p>Passe o mouse para inspecionar · clique para carregar municípios</p>
+          </div>
+          <div id="container-mapa" class="container-mapa" aria-busy="true">
+            <div class="mapa-carregando" id="mapa-carregando">
+              Carregando malha territorial…
+            </div>
+          </div>
+        </section>
+
+        <aside class="painel" aria-live="polite">
+          <div class="painel__introducao" id="painel-vazio">
+            <p class="painel__destaque">Painel de inteligência</p>
+            <h2>Selecione um estado</h2>
+            <p>
+              Os dados de capital, região, código IBGE e municípios serão carregados
+              em tempo real pela BrasilAPI.
+            </p>
+          </div>
+
+          <div class="painel__conteudo oculto" id="painel-conteudo">
+            <header class="cabecalho-estado">
+              <div>
+                <p class="cabecalho-estado__sigla" id="estado-sigla">—</p>
+                <h2 id="estado-nome">—</h2>
+              </div>
+              <span class="cabecalho-estado__codigo" id="estado-codigo">IBGE —</span>
+            </header>
+
+            <dl class="grade-meta">
+              <div>
+                <dt>Capital</dt>
+                <dd id="estado-capital">—</dd>
+              </div>
+              <div>
+                <dt>Região</dt>
+                <dd id="estado-regiao">—</dd>
+              </div>
+            </dl>
+
+            <div class="barra-municipios">
+              <p class="contagem-municipios" id="contagem-municipios">
+                0 municípios encontrados
+              </p>
+              <label class="campo-busca campo-busca--municipio">
+                <span class="somente-leitura-tela">Filtrar municípios</span>
+                <input
+                  id="busca-municipios"
+                  type="search"
+                  placeholder="Filtrar municípios…"
+                  autocomplete="off"
+                  disabled
+                />
+              </label>
+            </div>
+
+            <ul
+              class="lista-municipios"
+              id="lista-municipios"
+              aria-label="Lista de municípios"
+            ></ul>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="rodape">
+        <p>
+          Fonte oficial:
+          <a href="https://brasilapi.com.br/" target="_blank" rel="noopener noreferrer"
+            >BrasilAPI / IBGE</a
+          >
+          · Projeto #30ProjetosJavaScript
+        </p>
+      </footer>
+    </div>
+
+    <div id="dica" class="dica" role="tooltip" hidden>
+      <strong id="dica-nome"></strong>
+      <span id="dica-sigla"></span>
+    </div>
+
+    <script src="./js/aplicativo.js" type="module"></script>
+  </body>
+</html>
